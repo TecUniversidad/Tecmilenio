@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F4C5C">
+<title>Portal Estudiantil</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="phone" id="root">
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="login-top">
+    <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5zm-6 8v4c0 2 3 4 6 4s6-2 6-4v-4l-6 3-6-3z" fill="#0F4C5C"/></svg></div>Universidad Horizonte</div>
+    <h1>Hola de nuevo 👋</h1>
+    <p>Tu credencial, horario y plan de estudios en tu bolsillo.</p>
+  </div>
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="field"><label for="user">Matrícula</label><input id="user" value="HZ-204518" autocomplete="username"></div>
+    <div class="field"><label for="pass">Contraseña</label><input id="pass" type="password" value="horizonte24" autocomplete="current-password"></div>
+    <div class="err" id="err" aria-live="polite"></div>
+    <button class="btn" type="submit">Iniciar sesión</button>
+  </form>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+  <header class="appbar" id="appbar">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h12v2H3zm0 5h18v2H3z"/></svg></button>
+    <div class="appbar-title"><b id="title">Credencial</b><small>Ciclo 2026 – 2027 · 6.º bimestre</small></div>
+    <button class="icon-btn dot" type="button" aria-label="Notificaciones"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 00-5-5.9V4a1 1 0 00-2 0v1.1A6 6 0 006 11v5l-2 2v1h16v-1l-2-2z"/></svg></button>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Menú">
+    <div class="drawer-head"><div class="av">MT</div><b>Mariana Torres Ejemplo</b><br><small>HZ-204518 · Posgrado</small></div>
+    <nav id="dnav"></nav>
+    <button class="out" id="logout" type="button">Cerrar sesión</button>
+  </aside>
+
+  <div class="content">
+    <!-- CREDENCIAL -->
+    <div class="section" data-sec="credencial">
+      <div class="id-stage">
+        <div class="idcard" id="idcard" role="button" tabindex="0" aria-label="Voltear credencial">
+          <div class="face">
+            <div class="f-head">
+              <svg class="logo-img" viewBox="0 0 190 30" role="img" aria-label="Universidad Horizonte">
+                <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BB673"/><stop offset="1" stop-color="#7ED957"/></linearGradient></defs>
+                <circle cx="15" cy="19" r="9" fill="url(#lg)"/>
+                <rect x="2" y="19" width="26" height="11" fill="#fff"/>
+                <rect x="2" y="20" width="26" height="2.4" rx="1.2" fill="#0F4C5C"/>
+                <rect x="6" y="24.5" width="18" height="2" rx="1" fill="#1B7A8C"/>
+                <text x="35" y="14" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="800" fill="#0F4C5C" letter-spacing="1.2">UNIVERSIDAD</text>
+                <text x="35" y="27" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="600" fill="#1B7A8C" letter-spacing="3.2">HORIZONTE</text>
+              </svg>
+              <div class="chip"></div>
+            </div>
+            <div class="f-body">
+              <div class="f-photo"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></div>
+              <h3>MARIANA TORRES EJEMPLO</h3>
+              <div class="mat">HZ-204518</div>
+              <div class="meta">Posgrado · Ciclo 2026 – 2027<br>Maestría en Administración de Negocios:<br>Área Logística · En línea</div>
+            </div>
+            <div class="f-foot"><span>Vigencia: Ago 2027</span><span>Posgrado · En línea</span></div>
+            <div class="shine"></div>
+          </div>
+          <div class="face back">
+            <canvas id="qrSmall" width="110" height="110"></canvas>
+            <div><b>Código de alumna</b><small>Toca otra vez para regresar al frente.</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="hint">Toca la credencial para voltearla ↺</div>
+      <div class="card">
+        <span class="status"><i></i>Alumna activa</span>
+        <div class="kpis">
+          <div class="kpi"><small>Bimestre</small><b>6 de 10</b></div>
+          <div class="kpi"><small>Modalidad</small><b>En línea</b></div>
+          <div class="kpi"><small>Certificados</small><b id="kCert">—</b></div>
+          <div class="kpi"><small>Avance</small><b id="kAv">—</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORARIO -->
+    <div class="section hidden" data-sec="horario">
+      <h2 class="h2">Mi horario</h2>
+      <div class="chips" id="chips"></div>
+      <div id="accs"></div>
+    </div>
+
+    <!-- PLAN -->
+    <div class="section hidden" data-sec="plan">
+      <h2 class="h2">Plan de estudios</h2>
+      <div class="card ring-row">
+        <div class="ring"><svg width="100" height="100"><circle cx="50" cy="50" r="42" stroke="#E3EAEE" stroke-width="9" fill="none"/><circle id="ringBar" cx="50" cy="50" r="42" stroke="url(#g)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" style="transition:stroke-dashoffset 1.2s ease"/><defs><linearGradient id="g"><stop offset="0" stop-color="#1B7A8C"/><stop offset="1" stop-color="#2BB673"/></linearGradient></defs></svg><div class="lbl" id="ringPct">0%</div></div>
+        <div><b style="color:var(--primary);font-size:14px">Maestría en Administración de Negocios: Área Logística</b><p style="color:var(--muted);font-size:12px;margin-top:4px">10 bimestres · 10 certificados · En línea</p></div>
+      </div>
+      <div class="tl" id="tl"></div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="section hidden" data-sec="perfil">
+      <h2 class="h2">Perfil estudiantil</h2>
+      <div class="card p-top">
+        <div class="f-photo"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4 0-9 2-9 5v3h18v-3c0-3-5-5-9-5z"/></svg></div>
+        <b style="color:var(--primary);font-size:17px">Mariana Torres Ejemplo</b>
+        <p style="color:var(--muted);font-size:12px;margin:4px 0 10px">HZ-204518</p>
+        <span class="status"><i></i>Activa</span>
+      </div>
+      <div class="card">
+        <div class="fld"><small>Programa</small><b>Maestría en Administración de Negocios: Área Logística</b></div>
+        <div class="fld"><small>Nivel</small><b>Posgrado</b></div>
+        <div class="fld"><small>Modalidad</small><b>En línea</b></div>
+        <div class="fld"><small>Ingreso</small><b>Enero 2026</b></div>
+        <div class="fld"><small>Bimestre en curso</small><b>6.º · Noviembre – Diciembre 2026</b></div>
+        <div class="fld"><small>Egreso estimado</small><b>Agosto 2027</b></div>
+        <div class="fld"><small>Correo institucional</small><b>mariana.torres@horizonte.example</b></div>
+      </div>
+    </div>
+
+    <!-- DETALLES -->
+    <div class="section hidden" data-sec="elegibilidad">
+      <h2 class="h2">Detalles</h2>
+      <div class="card elig">
+        <div class="seal" style="margin:0 auto 14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 100 20 10 10 0 000-20z"/></svg></div>
+        <h3>Acerca de esta app</h3>
+        <p>Prototipo de interfaz de un portal estudiantil. La universidad, la alumna, la matrícula y los datos académicos son ficticios. No constituye credencial, constancia ni comprobante de inscripción.</p>
+        <div class="fld"><small>Versión</small><b>2.0 · Diseño móvil</b></div>
+        <div class="fld"><small>Ciclo de referencia</small><b>2026 – 2027</b></div>
+        <button class="btn" id="qrBtn" type="button" style="margin-top:14px">Ver resumen de la alumna</button>
+      </div>
+    </div>
+
+    <!-- RESUMEN -->
+    <div class="section hidden" data-sec="resumen">
+      <h2 class="h2">Resumen de la alumna</h2>
+      <div class="card">
+        <b style="color:var(--primary);font-size:17px">Mariana Torres Ejemplo</b>
+        <p style="color:var(--muted);font-size:12px;margin-top:3px">HZ-204518 · En línea</p>
+        <div class="badge"><div class="seal"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div><div><b>Inscripción activa</b><small>6.º bimestre · Nov – Dic 2026</small></div></div>
+        <div class="fld"><small>Programa</small><b>Maestría en Administración de Negocios: Área Logística</b></div>
+        <div class="fld"><small>Ciclo escolar</small><b>2026 – 2027</b></div>
+        <div class="fld"><small>Certificado en curso</small><b id="sCur">—</b></div>
+        <div class="fld"><small>Certificados acreditados</small><b id="sDone">—</b></div>
+        <div class="fld"><small>Fecha de consulta</small><b id="sDate">—</b></div>
+        
+      </div>
+    </div>
+  </div>
+
+  <nav class="bnav" id="bnav"></nav>
+</section>
+</div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
